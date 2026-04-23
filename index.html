@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="Калькулятор сметы дома по логике Excel-файла.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Смета дома</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">PWA / офлайн</p>
+        <h1>Смета дома</h1>
+        <p class="sub">Расчёт по логике исходного Excel-файла с исправленными формулами.</p>
+      </div>
+      <button id="installBtn" class="secondary hidden">Установить</button>
+    </header>
+
+    <main class="layout">
+      <section class="card form-card">
+        <div class="card-head">
+          <h2>Параметры дома</h2>
+          <div class="actions-inline">
+            <button id="fillSampleBtn" class="secondary">Пример 6×6</button>
+            <button id="resetBtn" class="ghost">Сброс</button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            <span>Длина дома, м</span>
+            <input id="houseLength" type="number" min="0" step="0.1" inputmode="decimal">
+          </label>
+          <label>
+            <span>Ширина дома, м</span>
+            <input id="houseWidth" type="number" min="0" step="0.1" inputmode="decimal">
+          </label>
+          <label>
+            <span>Высота стен 1 этажа, м</span>
+            <input id="firstFloorHeight" type="number" min="0" step="0.1" inputmode="decimal">
+          </label>
+          <label>
+            <span>Высота стен 2 этажа, м</span>
+            <input id="secondFloorHeight" type="number" min="0" step="0.1" inputmode="decimal">
+          </label>
+          <label>
+            <span>Сваи винтовые, шт</span>
+            <input id="screwPiles" type="number" min="0" step="1" inputmode="numeric">
+          </label>
+          <label>
+            <span>Сваи ЖБИ, шт</span>
+            <input id="concretePiles" type="number" min="0" step="1" inputmode="numeric">
+          </label>
+        </div>
+
+        <div class="toggles">
+          <label class="toggle"><input id="septicEnabled" type="checkbox"><span>Септик</span></label>
+          <label class="toggle"><input id="electricEnabled" type="checkbox"><span>Электрика</span></label>
+          <label class="toggle"><input id="warmFloorEnabled" type="checkbox"><span>Тёплый водяной пол 1 этажа</span></label>
+          <label class="toggle"><input id="radiatorsSecondFloorEnabled" type="checkbox"><span>Батареи 2 этаж</span></label>
+        </div>
+      </section>
+
+      <section class="card summary-card">
+        <h2>Итог</h2>
+        <div class="kpis">
+          <div class="kpi"><span>Общая стоимость</span><strong id="totalPrice">0 ₽</strong></div>
+          <div class="kpi"><span>Предоплата 30%</span><strong id="prepayment30">0 ₽</strong></div>
+        </div>
+        <div class="meta-note">Данные автоматически сохраняются на устройстве.</div>
+      </section>
+
+      <section class="card derived-card">
+        <h2>Расчётные площади</h2>
+        <div class="derived-grid" id="derivedAreas"></div>
+      </section>
+
+      <section class="card table-card">
+        <div class="card-head">
+          <h2>Позиции сметы</h2>
+          <button id="shareBtn" class="secondary">Поделиться / сохранить</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Позиция</th>
+                <th>Кол-во</th>
+                <th>Цена за ед.</th>
+                <th>Сумма</th>
+              </tr>
+            </thead>
+            <tbody id="itemsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card notes-card">
+        <h2>Примечание</h2>
+        <p>В исходном Excel были битые ссылки и ошибки формул. В этой версии оставлена та же бизнес-логика расчёта, но формулы приведены к рабочему виду, чтобы смета корректно пересчитывалась на телефоне.</p>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
